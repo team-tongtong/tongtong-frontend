@@ -291,7 +291,8 @@ function RoomDetails({
             <h2>함께 나눌 메뉴</h2>
             <strong>{room.sharedMenu.name}</strong>
             <p>
-              {won(room.sharedMenu.portionPrice)} <small>/ 1명</small>
+              <span>{won(room.sharedMenu.portionPrice)}</span>
+              <small>/ 1명</small>
             </p>
           </div>
           {sharedImage && <img src={sharedImage} alt="" />}
@@ -333,9 +334,14 @@ function RoomDetails({
               ) : (
                 <div key={menu.id} className={styles.row}>
                   <span>
-                    {menu.name} · {menu.quantity}개
+                    <strong className={styles.selectedMenuName}>
+                      {menu.name}
+                    </strong>{' '}
+                    · {menu.quantity}개
                   </span>
-                  <span>{won(menu.price * menu.quantity)}</span>
+                  <span className={styles.selectedMenuPrice}>
+                    {won(menu.price * menu.quantity)}
+                  </span>
                 </div>
               ),
             )}

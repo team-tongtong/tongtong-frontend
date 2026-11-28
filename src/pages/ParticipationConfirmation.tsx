@@ -78,7 +78,10 @@ export function ParticipationConfirmation({
         <h2>주문 내역</h2>
         {shared && selected.length > 0 && <strong>개별 주문 메뉴</strong>}
         {selected.map((menu) => (
-          <div className={styles.row} key={menu.id}>
+          <div
+            className={`${styles.row} ${styles.menuAmountRow}`}
+            key={menu.id}
+          >
             <span>{menu.name}</span>
             <span>{amount(menu.price * menu.quantity)}</span>
           </div>
@@ -86,7 +89,7 @@ export function ParticipationConfirmation({
         {shared && (
           <>
             <strong>함께 나눌 메뉴</strong>
-            <div className={styles.row}>
+            <div className={`${styles.row} ${styles.menuAmountRow}`}>
               <span>{room.sharedMenu?.name}</span>
               <span>{amount(sharedPrice)}</span>
             </div>
@@ -116,7 +119,7 @@ export function ParticipationConfirmation({
         )}
         <div className={styles.total}>
           <span>내 결제 금액</span>
-          <strong>
+          <strong className={styles.paymentTotal}>
             {total != null
               ? amount(total)
               : delivery == null

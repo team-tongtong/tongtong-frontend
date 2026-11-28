@@ -105,6 +105,7 @@
 }
 .card h2 {
   font-size: 16px;
+  letter-spacing: -0.025em;
   line-height: 22px;
   margin: 0;
   color: var(--tt-text-primary);

@@ -38,7 +38,7 @@ export function RoomPaymentSummary({
       <h2 id="payment-summary-title">내 결제 금액</h2>
       <dl className={styles.amounts}>
         {personal.map((item) => (
-          <div key={item.menuId}>
+          <div className={styles.menuAmountRow} key={item.menuId}>
             <dt>
               {item.name}
               {item.quantity > 1 && ` × ${item.quantity}`}
@@ -46,7 +46,7 @@ export function RoomPaymentSummary({
             <dd>{won(item.price * item.quantity)}</dd>
           </div>
         ))}
-        <div>
+        <div className={shared ? styles.menuAmountRow : undefined}>
           <dt>{shared ? menu.name : '배달비'}</dt>
           <dd>{share ? won(share.perPerson) : '배달비 확인 전'}</dd>
         </div>

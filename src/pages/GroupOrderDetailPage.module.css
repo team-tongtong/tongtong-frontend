@@ -156,8 +156,23 @@
 .shared {
   min-height: 124px;
 }
-.shared h2 {
-  margin-bottom: var(--tt-space-10);
+.shared > div {
+  display: grid;
+  gap: var(--tt-space-10);
+}
+.shared strong {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+  letter-spacing: 0;
+}
+.shared p {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 500;
+  line-height: 17px;
+  letter-spacing: -0.03em;
 }
 .shared img {
   width: 84px;
@@ -171,6 +186,12 @@
 }
 .shared small {
   font-size: 10px;
+  line-height: 12px;
+  letter-spacing: -0.03em;
+}
+.menuAmountRow {
+  font-weight: 500;
+  letter-spacing: -0.025em;
 }
 .menu {
   display: grid;
@@ -192,12 +213,19 @@
 }
 .menuInfo strong {
   font-size: 16px;
+}
+.menuInfo strong,
+.selectedMenuName {
   font-weight: 600;
 }
 .menuInfo span {
   color: var(--tt-text-secondary);
   font-size: 13px;
   line-height: 20px;
+}
+.menuInfo span,
+.selectedMenuPrice {
+  letter-spacing: 0;
 }
 .emptyMenu {
   min-height: 115px;
@@ -232,6 +260,9 @@
 .total strong {
   font-size: 18px;
   line-height: 27px;
+}
+.paymentTotal {
+  letter-spacing: -0.4px;
 }
 .menuButton {
   justify-self: center;

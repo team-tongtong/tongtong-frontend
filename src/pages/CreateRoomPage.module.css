@@ -139,6 +139,10 @@
 .amounts dt {
   overflow-wrap: anywhere;
 }
+.menuAmountRow {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
 .amounts dd {
   margin: 0;
   text-align: end;
@@ -148,6 +152,9 @@
   border-top: 1px solid var(--tt-border-default);
   padding-top: var(--tt-space-12);
   font-weight: 600;
+}
+.total dd {
+  letter-spacing: -0.4px;
 }
 .spotMap {
   display: block;
