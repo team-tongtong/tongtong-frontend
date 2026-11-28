@@ -3,7 +3,7 @@
   background: var(--tt-accent-blue-soft)
     url('../assets/order/order-landscape.svg') no-repeat center bottom / 100%
     auto;
-  padding-bottom: max(35%, 135px);
+  padding-bottom: var(--tt-space-20);
 }
 .header {
   position: relative;
@@ -94,10 +94,12 @@
   pointer-events: none;
 }
 .card {
+  min-height: 336px;
   background: white;
   border-radius: 16px;
   padding: 22px 20px 20px;
   display: grid;
+  align-content: start;
   gap: 10px;
   color: var(--tt-text-secondary);
   font: 500 14px/20px var(--tt-font-family);
