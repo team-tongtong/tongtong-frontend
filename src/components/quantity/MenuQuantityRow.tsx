@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { QuantityCounter } from './QuantityCounter'
-import styles from './MenuQuantityRow.module.css'
 
 type Props = {
   name: string
@@ -17,19 +16,12 @@ export function MenuQuantityRow({
   quantity,
   max,
   variant,
-  className = '',
+  className,
   children,
   onChange,
 }: Props) {
   return (
-    <div className={`${styles.row} ${className}`}>
-      <button
-        type="button"
-        className={styles.add}
-        aria-label={`${name} 추가`}
-        disabled={max !== undefined && quantity >= max}
-        onClick={() => onChange(quantity + 1)}
-      />
+    <div className={className}>
       {children}
       <QuantityCounter
         label={name + ' 수량'}

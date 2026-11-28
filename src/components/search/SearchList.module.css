@@ -44,13 +44,10 @@
 }
 .menu {
   padding: var(--tt-space-8) 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
   gap: var(--tt-space-16);
   justify-content: space-between;
 }
-.menu:focus-visible {
+.photo:focus-visible {
   outline: 2px solid var(--tt-text-title);
   outline-offset: 2px;
 }
@@ -70,6 +67,11 @@ li:not(:last-child) > .menu {
 .photo {
   position: relative;
   flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
 }
 .food {
   display: block;
@@ -91,10 +93,12 @@ li:not(:last-child) > .menu {
   border-radius: 50%;
   background: var(--tt-action-primary);
 }
-.menu:disabled .addBadge {
+.photo:disabled .addBadge {
   background: var(--tt-neutral-300);
 }
-.menu:disabled {
+.photo:disabled {
   cursor: default;
+}
+.menu:has(.photo:disabled) {
   opacity: 0.55;
 }

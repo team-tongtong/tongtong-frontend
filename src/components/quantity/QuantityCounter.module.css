@@ -28,6 +28,11 @@
   cursor: default;
 }
 
+.counter button:focus-visible {
+  outline: 2px solid var(--tt-text-title);
+  outline-offset: 2px;
+}
+
 .counter[data-variant='recruitment'] {
   font: 600 14px/1.5 var(--tt-font-family);
   letter-spacing: -0.025em;
