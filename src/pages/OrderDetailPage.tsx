@@ -147,10 +147,8 @@ export function OrderDetailPage() {
             <ul>
               {order.items.map((item, index) => (
                 <li key={index}>
-                  {item.name} ·{' '}
-                  {item.shared && order.maxParticipants > 0
-                    ? `1/${order.maxParticipants} 나눔`
-                    : `${item.quantity}개`}
+                  {item.name}
+                  {!item.shared && ` · ${item.quantity}개`}
                 </li>
               ))}
             </ul>

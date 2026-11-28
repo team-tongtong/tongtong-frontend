@@ -87,9 +87,7 @@ export function ParticipationConfirmation({
           <>
             <strong>함께 나눌 메뉴</strong>
             <div className={styles.row}>
-              <span>
-                {room.sharedMenu?.name} · 1/{room.maxParticipants} 나눔
-              </span>
+              <span>{room.sharedMenu?.name}</span>
               <span>{amount(sharedPrice)}</span>
             </div>
           </>
