@@ -155,7 +155,10 @@ export function SearchPage({
   if (storeId) {
     if (!detail.data)
       return (
-        <main className={styles.page} aria-label="가게 상세">
+        <main
+          className={`${styles.page} ${styles.storeLoading}`}
+          aria-label="가게 상세"
+        >
           <BackButton onClick={backFromStore} />
           {detail.isError ? (
             <section>
@@ -187,7 +190,12 @@ export function SearchPage({
   }
   const handleBack = submitted ? backToSearch : onBack
   return (
-    <main className={styles.page} aria-label="검색" data-standalone={!onBack}>
+    <main
+      className={styles.page}
+      aria-label="검색"
+      data-standalone={!onBack}
+      data-compact-results={!!submitted && (!onBack || !!menuMode)}
+    >
       <div
         className={handleBack ? styles.searchHeader : undefined}
         data-results={!!submitted}

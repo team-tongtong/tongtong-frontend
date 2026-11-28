@@ -5,6 +5,7 @@
   background: var(--tt-surface-default);
 }
 .page > header {
+  --back-button-left: var(--tt-space-16);
   border-bottom: 0;
 }
 .body {
