@@ -260,7 +260,7 @@ export function SearchPage({
               </button>
             </section>
           )}
-          {search.isLoading && (
+          {search.isLoading && search.results.length === 0 && (
             <p role="status">검색 결과를 불러오는 중이에요.</p>
           )}
           {search.results.length > 0 && (
