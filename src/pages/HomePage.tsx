@@ -8,10 +8,10 @@ import pickupCat from '@/assets/home/pickup-cat.png'
 import { roomListQuery, spotListQuery } from '@/features/rooms/api'
 import styles from './HomePage.module.css'
 
-// Positions on the sample map, keyed by the spot IDs returned by /spots.
+// Pickup locations on the ERICA map, keyed by the spot IDs from /spots.
 const markerClasses: Partial<Record<number, string>> = {
   1: styles.dormitory,
-  2: styles.studentCenter,
+  2: styles.shuttleStop,
   3: styles.mainGate,
 }
 
@@ -93,28 +93,28 @@ export function HomePage() {
 
   return (
     <main className={styles.home} aria-label="홈" data-expanded={expanded}>
-      <section className={styles.map} aria-label="샘플 픽업 위치 지도">
-        <span
-          className={styles.location}
-          role="img"
-          aria-label="샘플 현재 위치"
-        />
-        {points
-          .filter((point) => markerClasses[point.spotId])
-          .map((point) => (
-            <button
-              key={point.spotId}
-              type="button"
-              className={`${styles.marker} ${markerClasses[point.spotId]}`}
-              aria-label={point.name + ' 픽업 위치'}
-              aria-pressed={spot?.spotId === point.spotId}
-              onClick={() =>
-                selectSpot(spot?.spotId === point.spotId ? null : point.spotId)
-              }
-            >
-              <img src={pickupCat} alt="" />
-            </button>
-          ))}
+      <section className={styles.map} aria-label="한양대 ERICA 픽업 위치 지도">
+        <div className={styles.mapArtwork}>
+          <span className={styles.location} role="img" aria-label="현재 위치" />
+          {points
+            .filter((point) => markerClasses[point.spotId])
+            .map((point) => (
+              <button
+                key={point.spotId}
+                type="button"
+                className={`${styles.marker} ${markerClasses[point.spotId]}`}
+                aria-label={point.name + ' 픽업 위치'}
+                aria-pressed={spot?.spotId === point.spotId}
+                onClick={() =>
+                  selectSpot(
+                    spot?.spotId === point.spotId ? null : point.spotId,
+                  )
+                }
+              >
+                <img src={pickupCat} alt="" />
+              </button>
+            ))}
+        </div>
       </section>
       <section
         ref={panel}

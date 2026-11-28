@@ -1,4 +1,5 @@
 .home {
+  --expanded-height: min(485px, 66dvh);
   --collapsed-height: min(299px, 54dvh);
   flex: 1;
   position: relative;
@@ -9,74 +10,77 @@
 .map {
   position: absolute;
   inset: 0 0 var(--collapsed-height);
+  container-type: size;
 }
-.map::before {
-  content: '';
+
+/* The artwork and its pin anchors share the same coordinate system. */
+.mapArtwork {
   position: absolute;
-  inset: 0 0 -20px;
-  background: #f3f0e7 url('../assets/home/sample-map.jpg') no-repeat
-    calc(50% - 12px) bottom;
-  background-size: max(609px, 100%, calc(78dvh - 200px)) auto;
+  width: max(100cqw, calc(100cqh * 476.831 / 441));
+  aspect-ratio: 476.831 / 488.881;
+  left: 68.82%;
+  top: 50%;
+  transform: translate(-68.82%, -45.1%);
+  background: url('../assets/home/erica-campus.png') center / cover no-repeat;
 }
 .location {
   position: absolute;
-  left: 42.3%;
-  bottom: 27px;
-  width: 54px;
-  height: 54px;
-  transform: translateX(-50%);
+  left: 69.157%;
+  top: 57.274%;
+  width: 36px;
+  height: 36px;
+  transform: translate(-50%, -50%);
   background:
     url('../assets/home/location-dot.svg') center no-repeat,
     url('../assets/home/location-halo.svg') center no-repeat;
+  pointer-events: none;
 }
-.location::before {
+.location::after {
   content: '';
   position: absolute;
-  right: 9px;
-  top: 7px;
-  width: 11px;
-  height: 9px;
+  left: 24px;
+  top: 3.5px;
+  width: 6.66px;
+  height: 5.77px;
   transform: rotate(38.5deg);
   background: url('../assets/home/location-heading.svg') center no-repeat;
 }
 .marker {
   position: absolute;
   width: 44px;
-  height: 63px;
+  height: 51px;
   padding: 0;
   border: 0;
-  transform: translateX(-50%);
+  transform: translate(-50%, -100%);
   background:
-    url('../assets/home/pickup-pin.svg') center top no-repeat,
-    url('../assets/home/pickup-shadow.svg') center bottom no-repeat;
+    url('../assets/home/erica-pin.svg') center top no-repeat,
+    url('../assets/home/erica-pin-shadow.svg') center bottom no-repeat;
   cursor: pointer;
 }
 .marker img {
-  display: block;
   position: absolute;
-  width: 33px;
-  height: 33px;
+  width: 26px;
+  height: 26px;
   left: 50%;
-  top: 4px;
+  top: 3px;
   transform: translateX(-50%);
 }
 .marker[aria-pressed='true'] {
   filter: drop-shadow(0 0 3px var(--tt-text-accent));
 }
 .mainGate {
-  left: 31.7%;
-  bottom: min(104px, 48%);
+  left: 59.849%;
+  top: 21.15%;
+}
+.shuttleStop {
+  left: 64.606%;
+  top: 35.389%;
 }
 .dormitory {
-  left: 20.6%;
-  bottom: 8px;
-}
-.studentCenter {
-  left: 62.7%;
-  bottom: 23px;
+  left: 53.944%;
+  top: 80.985%;
 }
 .panel {
-  --expanded-height: min(485px, 66dvh);
   position: absolute;
   inset: auto 0 0;
   display: flex;
