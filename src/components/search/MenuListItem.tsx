@@ -7,7 +7,6 @@ type MenuListItemProps = {
   description: string
   price: number
   disabled?: boolean
-  selected?: boolean
   onAdd: () => void
 }
 
@@ -16,29 +15,28 @@ export function MenuListItem({
   name,
   description,
   price,
-  onAdd,
   disabled,
-  selected,
+  onAdd,
 }: MenuListItemProps) {
   return (
-    <div className={styles.menu}>
-      <div className={styles.copy}>
+    <button
+      type="button"
+      className={styles.menu}
+      aria-label={`${name} 추가`}
+      disabled={disabled}
+      onClick={onAdd}
+    >
+      <span className={styles.copy}>
         <strong className={styles.menuName}>{name}</strong>
         <span className={styles.description}>{description}</span>
         <span className={styles.price}>{price.toLocaleString('ko-KR')}원</span>
-      </div>
-      <div className={styles.photo}>
+      </span>
+      <span className={styles.photo}>
         <img className={styles.food} src={image} alt="" />
-        <button
-          type="button"
-          disabled={disabled}
-          aria-pressed={selected}
-          aria-label={`${name} ${selected ? '선택 해제' : '추가'}`}
-          onClick={onAdd}
-        >
-          {selected ? '✓' : <img src={add} alt="" />}
-        </button>
-      </div>
-    </div>
+        <span className={styles.addBadge} aria-hidden="true">
+          <img src={add} alt="" />
+        </span>
+      </span>
+    </button>
   )
 }

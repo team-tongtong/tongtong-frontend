@@ -175,7 +175,10 @@ export function SearchPage({
         store={toMenuStore(detail.data)}
         action={onSelectMenu ? '메뉴 담기' : '모집방 만들기'}
         menuMode={menuMode}
-        allowEmpty={menuMode === 'individual'}
+        allowEmpty={
+          menuMode === 'individual' ||
+          !!initialMenus?.some((item) => String(item.storeId) === storeId)
+        }
         initialMenus={initialMenus ?? state?.selectedMenus}
         onConfirm={selectMenus}
         onBack={backFromStore}

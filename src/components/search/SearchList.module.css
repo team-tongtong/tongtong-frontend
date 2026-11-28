@@ -43,9 +43,16 @@
   vertical-align: -1px;
 }
 .menu {
+  padding: var(--tt-space-8) 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
   gap: var(--tt-space-16);
   justify-content: space-between;
-  padding-bottom: var(--tt-space-12);
+}
+.menu:focus-visible {
+  outline: 2px solid var(--tt-text-title);
+  outline-offset: 2px;
 }
 li:not(:last-child) > .menu {
   background: url('../../assets/search/divider.svg') center bottom / 100% 1px
@@ -71,7 +78,7 @@ li:not(:last-child) > .menu {
   border-radius: 50%;
   object-fit: cover;
 }
-.photo button {
+.addBadge {
   position: absolute;
   right: 0;
   bottom: 3px;
@@ -83,16 +90,11 @@ li:not(:last-child) > .menu {
   border: 0;
   border-radius: 50%;
   background: var(--tt-action-primary);
-  cursor: pointer;
 }
-.photo button:disabled {
+.menu:disabled .addBadge {
   background: var(--tt-neutral-300);
+}
+.menu:disabled {
   cursor: default;
-}
-.menu:has(button:disabled) {
   opacity: 0.55;
-}
-.photo button[aria-pressed='true'] {
-  color: white;
-  font-weight: 600;
 }

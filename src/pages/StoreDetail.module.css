@@ -133,9 +133,6 @@
   background: var(--tt-surface-subtle);
   border-radius: 16px 16px 0 0;
 }
-.menus li {
-  padding: 8px 0;
-}
 .footer {
   position: sticky;
   bottom: 0;

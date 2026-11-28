@@ -213,18 +213,12 @@
 }
 .menuInfo strong {
   font-size: 16px;
-}
-.menuInfo strong,
-.selectedMenuName {
   font-weight: 600;
 }
 .menuInfo span {
   color: var(--tt-text-secondary);
   font-size: 13px;
   line-height: 20px;
-}
-.menuInfo span,
-.selectedMenuPrice {
   letter-spacing: 0;
 }
 .emptyMenu {

@@ -1,0 +1,26 @@
+.row {
+  position: relative;
+  isolation: isolate;
+}
+.add {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.add:disabled {
+  cursor: default;
+}
+.row > [role='group'] {
+  position: relative;
+  z-index: 2;
+}
+.row button:focus-visible {
+  outline: 2px solid var(--tt-text-title);
+  outline-offset: 2px;
+}

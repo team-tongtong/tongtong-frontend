@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { AppHeader } from '@/components/layout/AppHeader'
 import { PrimaryButton } from '@/components/button/PrimaryButton'
-import { QuantityCounter } from '@/components/quantity/QuantityCounter'
+import { MenuQuantityRow } from '@/components/quantity/MenuQuantityRow'
 import { StoreDetail } from './StoreDetail'
 import { toMenuStore, selectRoomMenu } from './roomMenuSelection'
 import { LoadingSpinner } from '@/components/loading/LoadingSpinner'
@@ -311,40 +311,25 @@ function RoomDetails({
                 변경
               </button>
             </div>
-            {selected.map((menu) =>
-              shared ? (
-                <div key={menu.id} className={styles.row}>
-                  <div className={styles.menuInfo}>
-                    <strong>{menu.name}</strong>
-                    <span>{won(menu.price)}</span>
-                  </div>
-                  <QuantityCounter
-                    variant="individual"
-                    label={menu.name + ' 수량'}
-                    value={menu.quantity}
-                    unit="개"
-                    onChange={(quantity) =>
-                      setQuantities((current) => ({
-                        ...current,
-                        [menu.id]: quantity,
-                      }))
-                    }
-                  />
-                </div>
-              ) : (
-                <div key={menu.id} className={styles.row}>
+            {selected.map((menu) => (
+              <MenuQuantityRow
+                key={menu.id}
+                name={menu.name}
+                quantity={menu.quantity}
+                variant="individual"
+                className={styles.row}
+                onChange={(value) =>
+                  setQuantities((current) => ({ ...current, [menu.id]: value }))
+                }
+              >
+                <div className={styles.menuInfo}>
+                  <strong>{menu.name}</strong>
                   <span>
-                    <strong className={styles.selectedMenuName}>
-                      {menu.name}
-                    </strong>{' '}
-                    · {menu.quantity}개
-                  </span>
-                  <span className={styles.selectedMenuPrice}>
-                    {won(menu.price * menu.quantity)}
+                    {won(shared ? menu.price : menu.price * menu.quantity)}
                   </span>
                 </div>
-              ),
-            )}
+              </MenuQuantityRow>
+            ))}
           </>
         ) : (
           <div className={styles.emptyMenu}>
