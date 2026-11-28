@@ -46,13 +46,16 @@ export function ParticipationConfirmation({
 
   return (
     <div className={styles.content}>
-      <section className={styles.menu} aria-label="주문 정보">
+      <section
+        className={`${styles.menu} ${styles.orderInfo}`}
+        aria-label="주문 정보"
+      >
         <h2 tabIndex={-1} ref={focusTitle}>
           주문 정보
         </h2>
         <div className={styles.row}>
           <span>매장명</span>
-          <strong>{room.storeName}</strong>
+          <span>{room.storeName}</span>
         </div>
         <div className={styles.row}>
           <span>통통 스팟</span>
