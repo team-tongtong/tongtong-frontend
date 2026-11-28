@@ -20,7 +20,8 @@ const tabs = [
   {
     path: '/orders',
     label: '주문 내역',
-    icon: 'M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm2 5v2h2V7Zm4 0v2h8V7Zm-4 5v2h2v-2Zm4 0v2h8v-2Z',
+    iconSize: 36,
+    icon: 'M19 3H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2ZM9 17H7v-2h2v2Zm0-4H7v-2h2v2Zm0-4H7V7h2v2Zm8 8h-6v-2h6v2Zm0-4h-6v-2h6v2Zm0-4h-6V7h6v2Z',
   },
   {
     path: '/mypage',
@@ -33,6 +34,7 @@ function TabLink({
   path,
   label,
   icon,
+  iconSize = 32,
   image,
   activeImage,
 }: (typeof tabs)[number]) {
@@ -47,7 +49,12 @@ function TabLink({
             alt=""
           />
         ) : (
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            width={iconSize}
+            height={iconSize}
+          >
             <path fill="currentColor" fillRule="evenodd" d={icon} />
           </svg>
         )
