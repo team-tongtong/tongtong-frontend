@@ -53,21 +53,3 @@
 .row img {
   transform: scaleX(-1);
 }
-.footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: auto;
-  min-height: 48px;
-}
-.footer button {
-  border: 0;
-  background: transparent;
-  color: var(--tt-border-default);
-  padding: 0 var(--tt-space-10);
-  font-size: 14px;
-  line-height: 1;
-}
-.footer button + button {
-  border-inline-start: 1px solid var(--tt-border-default);
-}

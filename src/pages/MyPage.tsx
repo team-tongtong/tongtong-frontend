@@ -35,14 +35,6 @@ export function MyPage() {
         <div className={styles.card}>
           <AccountRow label="환불 관리" />
         </div>
-        <footer className={styles.footer}>
-          <button type="button" disabled>
-            로그아웃
-          </button>
-          <button type="button" disabled>
-            회원탈퇴
-          </button>
-        </footer>
       </div>
     </main>
   )
