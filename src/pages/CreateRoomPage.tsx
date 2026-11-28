@@ -208,7 +208,7 @@ export function CreateRoomPage() {
 
   return (
     <main className={styles.page}>
-      <AppHeader title="모집방 만들기" onBack={goBack} />
+      <AppHeader title={choosingSpot ? '통통 스팟 선택' : '모집방 만들기'} onBack={goBack} />
       <RecruitmentProgress step={step} />
       <div className={styles.body}>
         {!choosingSpot && (
