@@ -365,6 +365,7 @@ export function CreateRoomPage() {
                   spot ? spot.name + ' · 스팟 변경' : '픽업 장소 선택'
                 }
                 className={styles.pickup}
+                data-shared={shared}
                 onClick={openSpotPicker}
               >
                 <span className={spot ? styles.selectedSpot : undefined}>

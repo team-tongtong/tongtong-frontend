@@ -154,6 +154,9 @@
 .spotInstructions {
   font-size: 14px;
 }
+.pickup[data-shared='true'] .selectedSpot small {
+  margin-top: 3px;
+}
 .selectedSpot,
 .selectedSpot small,
 .spotInstructions {

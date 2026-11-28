@@ -28,7 +28,7 @@ export function OrderHistoryCard({
             >
               {arrivalAt
                 ? `${arrivalAt.slice(11, 16)} 도착 예정`
-                : `${order.orderedAt.slice(0, 10).replaceAll('-', '.')} 주문`}
+                : order.orderedAt.slice(0, 10).replaceAll('-', '.')}
             </time>
             <span>{status}</span>
           </div>
