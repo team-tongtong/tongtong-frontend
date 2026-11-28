@@ -13,7 +13,10 @@ import { useToast } from '@/components/toast/useToast'
 import { ApiError } from '@/api/client'
 import { LoadingSpinner } from '@/components/loading/LoadingSpinner'
 import { RecruitDeadline } from '@/components/group-order/RecruitDeadline'
-import { trackLabels } from '@/components/group-order/orderMethod'
+import {
+  formatGroupOrderTitle,
+  trackLabels,
+} from '@/components/group-order/orderMethod'
 import { paymentMethodLabels } from '@/components/order/paymentMethods'
 import cat from '@/assets/order/recruitment-cat.png'
 import cancelCat from '@/assets/order/cancel-cat.png'
@@ -81,6 +84,7 @@ export function OrderDetailPage() {
     )
 
   const current = displayStatus(order)
+  const sharedMenu = order.items.find((item) => item.shared)
   const isCanceled = current === '취소'
   const steps = ['모집중', '모집 완료', '배달 완료']
   return (
@@ -92,7 +96,7 @@ export function OrderDetailPage() {
             <RecruitDeadline value={order.recruitDeadline} />
           </span>
         )}
-        <h1>{order.storeName}</h1>
+        <h1>{formatGroupOrderTitle(order, sharedMenu?.name)}</h1>
         {isCanceled ? (
           <p>
             {order.status === 'CANCELED'
