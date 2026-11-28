@@ -5,6 +5,7 @@ import { apiRequest } from '@/api/client'
 interface Spot {
   spotId: number
   name: string
+  shortName?: string
   description: string
   mapImageUrl: string | null
 }
@@ -12,6 +13,7 @@ interface Spot {
 interface Room {
   roomId: number
   storeName: string
+  storeBrandName?: string | null
   track: 'INDIVIDUAL' | 'PORTION'
   spotName: string
   currentParticipants: number

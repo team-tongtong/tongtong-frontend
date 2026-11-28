@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { formatGroupOrderTitle } from '@/components/group-order/orderMethod'
 import { RecruitDeadline } from '@/components/group-order/RecruitDeadline'
 import { displayStatus, type OrderSummary } from '@/features/orders/api'
 import styles from './OrderHistoryCard.module.css'
@@ -13,6 +14,7 @@ export function OrderHistoryCard({
   onEnterCode: () => void
 }) {
   const status = displayStatus(order)
+  const title = formatGroupOrderTitle(order, order.representativeMenuName)
   const arrivalAt = showEstimatedArrival ? order.estimatedArrivalAt : null
   const pickupEnabled = status === '배달 완료' && order.orderStatus === 'JOINED'
   return (
@@ -40,7 +42,7 @@ export function OrderHistoryCard({
             )}
             <span>{status}</span>
           </div>
-          <h2 title={order.storeName}>{order.storeName}</h2>
+          <h2 title={title}>{title}</h2>
           <p>{order.spotName}</p>
         </div>
       </div>
@@ -48,7 +50,7 @@ export function OrderHistoryCard({
         <Link
           to={`/orders/${order.orderId}`}
           state={{ fromOrders: true }}
-          aria-label={`${order.storeName} 주문 상세 보기`}
+          aria-label={`${title} 주문 상세 보기`}
         >
           {status === '모집 완료' ? '배달 현황 보기' : '주문 상세 보기'}
         </Link>

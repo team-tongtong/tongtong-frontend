@@ -1,4 +1,7 @@
-import { trackLabels } from '@/components/group-order/orderMethod'
+import {
+  formatGroupOrderTitle,
+  trackLabels,
+} from '@/components/group-order/orderMethod'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
@@ -80,7 +83,7 @@ function Recruitment({ room, image }: { room: RoomDetail; image?: string }) {
       <div className={styles.store}>
         {image && <img src={image} alt="" />}
         <div>
-          <h2>{room.storeName}</h2>
+          <h2>{formatGroupOrderTitle(room, room.sharedMenu?.name)}</h2>
           <p>
             <time dateTime={room.recruitDeadline}>
               {room.recruitDeadline.slice(11, 16)}
