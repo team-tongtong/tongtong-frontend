@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router'
 import catFace from '@/assets/character-cat-face.png'
+import addIcon from '@/assets/search/add.svg'
 import searchIcon from '@/assets/search/nav-search.svg'
 import activeSearchIcon from '@/assets/search/nav-search-active.svg'
 import styles from './BottomNavigation.module.css'
@@ -65,7 +66,7 @@ export function BottomNavigation() {
         <span className={styles.create}>
           <img src={catFace} alt="" />
           <span aria-hidden="true" className={styles.badge}>
-            +
+            <img src={addIcon} width="14" height="14" alt="" />
           </span>
         </span>
       </Link>
