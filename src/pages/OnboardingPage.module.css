@@ -145,7 +145,6 @@
 .ready p {
   grid-row: 4;
   margin: 0;
-  transform: translateX(-7px);
   font-size: 18px;
   line-height: 1.44;
   color: #888a7a;

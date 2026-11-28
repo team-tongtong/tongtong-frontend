@@ -1,5 +1,7 @@
 import { Link, NavLink } from 'react-router'
 import catFace from '@/assets/character-cat-face.png'
+import searchIcon from '@/assets/search/nav-search.svg'
+import activeSearchIcon from '@/assets/search/nav-search-active.svg'
 import styles from './BottomNavigation.module.css'
 
 const tabs = [
@@ -11,7 +13,8 @@ const tabs = [
   {
     path: '/search',
     label: '검색',
-    icon: 'M10 2a8 8 0 1 0 4.6 14.55L21 23l2-2-6.45-6.4A8 8 0 0 0 10 2Zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z',
+    image: searchIcon,
+    activeImage: activeSearchIcon,
   },
   {
     path: '/orders',
@@ -25,12 +28,29 @@ const tabs = [
   },
 ]
 
-function TabLink({ path, label, icon }: (typeof tabs)[number]) {
+function TabLink({
+  path,
+  label,
+  icon,
+  image,
+  activeImage,
+}: (typeof tabs)[number]) {
   return (
     <NavLink to={path} end aria-label={label} className={styles.item}>
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32">
-        <path fill="currentColor" fillRule="evenodd" d={icon} />
-      </svg>
+      {({ isActive }) =>
+        image ? (
+          <img
+            src={isActive ? activeImage : image}
+            width="30"
+            height="30"
+            alt=""
+          />
+        ) : (
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="32" height="32">
+            <path fill="currentColor" fillRule="evenodd" d={icon} />
+          </svg>
+        )
+      }
     </NavLink>
   )
 }
