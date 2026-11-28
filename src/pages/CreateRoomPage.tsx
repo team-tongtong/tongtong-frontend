@@ -398,6 +398,11 @@ export function CreateRoomPage() {
               onChange={setPaymentMethod}
             />
             <div className={styles.next}>
+              <p className={styles.paymentNote}>
+                인원과 최소주문금액이 모두 채워지면,
+                <br />
+                각자 결제 후 매장에 주문을 보내요.
+              </p>
               <PrimaryButton
                 disabled={
                   !menu ||

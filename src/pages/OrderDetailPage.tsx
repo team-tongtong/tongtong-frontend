@@ -89,7 +89,7 @@ export function OrderDetailPage() {
         <BackButton label={backLabel} onClick={back} />
         {!isCanceled && (
           <span className={styles.time}>
-            <RecruitDeadline value={order.recruitDeadline} timeOnly />
+            <RecruitDeadline value={order.recruitDeadline} />
           </span>
         )}
         <h1>{order.storeName}</h1>
