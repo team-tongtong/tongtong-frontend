@@ -75,10 +75,6 @@
   left: 62.7%;
   bottom: 23px;
 }
-.library {
-  left: 81%;
-  bottom: min(120px, 46%);
-}
 .panel {
   --expanded-height: min(485px, 66dvh);
   position: absolute;
