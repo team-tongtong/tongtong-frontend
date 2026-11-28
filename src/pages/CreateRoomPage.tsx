@@ -257,8 +257,7 @@ export function CreateRoomPage() {
             )}
             {shared && menu && (
               <CreateRoomMenu
-                title="개별 주문 메뉴"
-                emptyLabel="개별 주문할 메뉴를 담아주세요"
+                individual
                 selected={individualMenus}
                 onChange={setIndividualMenus}
                 onOpenSearch={() => openPicker('individual')}

@@ -300,18 +300,18 @@ function RoomDetails({
       )}
       <section
         className={styles.menu}
-        data-individual={shared && selected.length > 0}
+        data-filled={selected.length > 0}
         aria-label="개인 메뉴"
       >
         {selected.length ? (
           <>
             <div className={styles.row}>
               <h2>{shared ? '개별 주문 메뉴' : '내 메뉴'}</h2>
-              <button className={styles.menuButton} onClick={openStore}>
+              <button className={styles.changeMenu} onClick={openStore}>
                 변경
               </button>
             </div>
-            {selected.map((menu) => (
+            {selected.map((menu, index) => (
               <MenuQuantityRow
                 key={menu.id}
                 name={menu.name}
@@ -323,6 +323,9 @@ function RoomDetails({
                 }
               >
                 <div className={styles.menuInfo}>
+                  {!shared && index === 0 && (
+                    <small className={styles.storeName}>{room.storeName}</small>
+                  )}
                   <strong>{menu.name}</strong>
                   <span>
                     {won(shared ? menu.price : menu.price * menu.quantity)}

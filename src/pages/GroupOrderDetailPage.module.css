@@ -197,10 +197,12 @@
   display: grid;
   gap: var(--tt-space-12);
 }
-.menu[data-individual='true'] {
+.menu[data-filled='true'] {
   gap: var(--tt-space-10);
 }
-.menu[data-individual='true'] .menuButton {
+.changeMenu {
+  border: 0;
+  color: var(--tt-text-secondary);
   padding: 0;
   min-height: 24px;
   font: 500 12px/1.4 var(--tt-font-family);
@@ -215,7 +217,12 @@
   font-size: 16px;
   font-weight: 600;
 }
-.menuInfo span {
+.storeName {
+  color: var(--tt-text-secondary);
+  font: 500 12px/1.4 var(--tt-font-family);
+}
+.menuInfo span,
+.deliveryFee span {
   color: var(--tt-text-secondary);
   font-size: 13px;
   line-height: 20px;
@@ -232,9 +239,8 @@
   display: grid;
   font-size: 16px;
 }
-.deliveryFee span {
-  color: var(--tt-text-secondary);
-  font-size: 14px;
+.deliveryFee strong {
+  font-weight: 600;
 }
 .portionNote {
   color: var(--tt-text-secondary);

@@ -21,13 +21,9 @@
   align-items: center;
   column-gap: var(--tt-space-8);
 }
-.row .price {
-  grid-column: 1;
-  grid-row: 2;
-}
-.row > [role='group'] {
-  grid-column: 2;
-  grid-row: 1;
+.menuInfo {
+  min-width: 0;
+  display: grid;
 }
 .row + .row {
   margin-block-start: var(--tt-space-12);
@@ -50,10 +46,10 @@
   letter-spacing: -0.025em;
 }
 .storeName {
-  margin: 0;
+  color: var(--tt-text-secondary);
+  font: 500 12px/1.4 var(--tt-font-family);
 }
-.price,
-.storeName {
+.price {
   color: var(--tt-text-secondary);
   font-size: 13px;
   line-height: 20px;
