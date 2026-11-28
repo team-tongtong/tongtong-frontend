@@ -91,9 +91,16 @@ export function OrderDetailPage() {
     <main className={styles.page}>
       <header className={styles.header}>
         <BackButton label={backLabel} onClick={back} />
-        {!isCanceled && (
+        {current === '모집중' && (
           <span className={styles.time}>
             <RecruitDeadline value={order.recruitDeadline} />
+          </span>
+        )}
+        {current === '모집 완료' && order.estimatedArrivalAt && (
+          <span className={styles.time}>
+            <time dateTime={order.estimatedArrivalAt}>
+              {order.estimatedArrivalAt.slice(11, 16)} 도착 예정
+            </time>
           </span>
         )}
         <h1>{formatGroupOrderTitle(order, sharedMenu?.name)}</h1>
