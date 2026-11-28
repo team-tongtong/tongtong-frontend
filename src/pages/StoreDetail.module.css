@@ -24,6 +24,7 @@
   background: var(--tt-background-canvas);
 }
 .hero {
+  --back-button-top: 1px;
   height: 312px;
   position: relative;
   overflow: hidden;
