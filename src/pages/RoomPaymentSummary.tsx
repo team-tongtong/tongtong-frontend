@@ -54,11 +54,6 @@ export function RoomPaymentSummary({
         deliveryAmount={
           delivery == null ? '배달비 확인 전' : won(share.deliveryPerPerson)
         }
-        remainder={
-          delivery != null && share.coveredByTongtong > 0
-            ? won(share.coveredByTongtong)
-            : undefined
-        }
         portionFee={shared ? won(fee) : undefined}
         totalLabel="결제 금액"
         totalAmount={total == null ? '정산 금액 확인 후 안내' : won(total)}
