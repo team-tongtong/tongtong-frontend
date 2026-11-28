@@ -7,17 +7,18 @@ import {
   cancelOrder,
   displayStatus,
   orderDetailQuery,
+  orderListQuery,
 } from '@/features/orders/api'
 import { refreshRoomsAndOrders } from '@/features/rooms/api'
 import { useToast } from '@/components/toast/useToast'
 import { ApiError } from '@/api/client'
 import { LoadingSpinner } from '@/components/loading/LoadingSpinner'
-import { RecruitDeadline } from '@/components/group-order/RecruitDeadline'
 import {
   formatGroupOrderTitle,
   trackLabels,
 } from '@/components/group-order/orderMethod'
 import { paymentMethodLabels } from '@/components/order/paymentMethods'
+import { OrderTimeChip } from '@/components/order/OrderTimeChip'
 import cat from '@/assets/order/recruitment-cat.png'
 import cancelCat from '@/assets/order/cancel-cat.png'
 import closeIcon from '@/assets/order/close.svg'
@@ -57,6 +58,12 @@ export function OrderDetailPage() {
   })
   const missing = query.error instanceof ApiError && query.error.status === 404
   const order = missing ? undefined : query.data
+  const current = order && displayStatus(order)
+  const ordersForDate = useQuery({
+    ...orderListQuery(current ?? '전체'),
+    enabled:
+      (current === '배달 완료' || current === '취소') && !order?.orderedAt,
+  })
   const backLabel = state?.fromHome
     ? '홈으로 돌아가기'
     : '주문 내역으로 돌아가기'
@@ -83,7 +90,10 @@ export function OrderDetailPage() {
       </main>
     )
 
-  const current = displayStatus(order)
+  const orderedAt =
+    order.orderedAt ??
+    ordersForDate.data?.find((summary) => summary.orderId === order.orderId)
+      ?.orderedAt
   const sharedMenu = order.items.find((item) => item.shared)
   const isCanceled = current === '취소'
   const steps = ['모집중', '모집 완료', '배달 완료']
@@ -91,11 +101,11 @@ export function OrderDetailPage() {
     <main className={styles.page}>
       <header className={styles.header}>
         <BackButton label={backLabel} onClick={back} />
-        {!isCanceled && (
-          <span className={styles.time}>
-            <RecruitDeadline value={order.recruitDeadline} />
-          </span>
-        )}
+        <OrderTimeChip
+          order={order}
+          orderedAt={orderedAt}
+          className={styles.time}
+        />
         <h1>{formatGroupOrderTitle(order, sharedMenu?.name)}</h1>
         {isCanceled ? (
           <p>
