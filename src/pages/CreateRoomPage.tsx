@@ -367,7 +367,7 @@ export function CreateRoomPage() {
                 className={styles.pickup}
                 onClick={openSpotPicker}
               >
-                <span>
+                <span className={spot ? styles.selectedSpot : undefined}>
                   {spot?.name ?? '어디에서 받을까요?'}
                   <small>
                     {spot

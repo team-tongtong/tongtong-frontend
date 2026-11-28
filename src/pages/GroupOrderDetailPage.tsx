@@ -382,7 +382,15 @@ function RoomDetails({
           <img src={spot.mapImageUrl} alt={spot.name + ' 픽업 위치'} />
         )}
         <strong>{room.spotName}</strong>
-        <p>지정 수령 구역에서 픽업 코드 입력 필수</p>
+        <p>
+          {spot?.description?.trim() && (
+            <>
+              {spot.description}
+              <br />
+            </>
+          )}
+          지정 수령 구역에서 픽업 코드 입력 필수
+        </p>
       </section>
       <footer className={styles.footer}>
         <PrimaryButton

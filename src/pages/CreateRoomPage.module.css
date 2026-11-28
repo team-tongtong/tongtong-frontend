@@ -165,9 +165,18 @@
 }
 .spotInstructions {
   margin: 8px 0 0;
-  font-size: 12px;
   line-height: 1.5;
   color: var(--tt-text-secondary);
+}
+.selectedSpot small,
+.spotInstructions {
+  font-size: 14px;
+}
+.pickupHeading button,
+.selectedSpot,
+.selectedSpot small,
+.spotInstructions {
+  letter-spacing: -0.025em;
 }
 .noticeDialog {
   position: fixed;
