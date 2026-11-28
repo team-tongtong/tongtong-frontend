@@ -75,10 +75,6 @@
   left: 62.7%;
   bottom: 23px;
 }
-.library {
-  left: 81%;
-  bottom: min(120px, 46%);
-}
 .panel {
   --expanded-height: min(485px, 66dvh);
   position: absolute;
@@ -136,6 +132,9 @@
   align-items: flex-start;
   gap: 5px;
   padding: 10px var(--tt-page-gutter) 3px;
+}
+.filters > button {
+  font-weight: 600;
 }
 .scrollArea {
   flex: 1;

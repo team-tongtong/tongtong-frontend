@@ -1,0 +1,61 @@
+.breakdown,
+.items {
+  display: grid;
+  gap: 6px;
+}
+.breakdown {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.025em;
+}
+.group + .group {
+  margin-top: 6px;
+}
+.breakdown > .group:first-child:has(h3) {
+  margin-top: 1px;
+}
+.group h3 {
+  margin: 0 0 3px;
+  font-size: inherit;
+}
+.items,
+.total,
+.breakdown dd {
+  margin: 0;
+}
+.items > div,
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--tt-space-8);
+}
+.breakdown dt {
+  overflow-wrap: anywhere;
+}
+.breakdown dd {
+  flex-shrink: 0;
+  text-align: end;
+}
+.menuRow {
+  font-weight: 500;
+}
+.breakdown p.note {
+  margin: 12px 0 0;
+  color: var(--tt-text-secondary);
+  font-size: 12px;
+  line-height: 17px;
+  letter-spacing: -0.025em;
+}
+.total {
+  margin-top: 9px;
+  padding-top: 14px;
+  border-top: 1px solid var(--tt-border-divider);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.025em;
+}
+.note + .total {
+  margin-top: 1px;
+}

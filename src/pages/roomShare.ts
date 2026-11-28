@@ -1,6 +1,10 @@
 export function splitRoomCost(food: number, delivery: number, people: number) {
+  const foodPerPerson = Math.floor(food / people)
+  const deliveryPerPerson = Math.floor(delivery / people)
   return {
-    perPerson: Math.floor(food / people) + Math.floor(delivery / people),
+    foodPerPerson,
+    deliveryPerPerson,
+    perPerson: foodPerPerson + deliveryPerPerson,
     coveredByTongtong: (food % people) + (delivery % people),
   }
 }

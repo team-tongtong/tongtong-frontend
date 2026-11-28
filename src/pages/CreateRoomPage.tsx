@@ -257,8 +257,7 @@ export function CreateRoomPage() {
             )}
             {shared && menu && (
               <CreateRoomMenu
-                title="개별 주문 메뉴"
-                emptyLabel="개별 주문할 메뉴를 담아주세요"
+                individual
                 selected={individualMenus}
                 onChange={setIndividualMenus}
                 onOpenSearch={() => openPicker('individual')}
@@ -366,9 +365,10 @@ export function CreateRoomPage() {
                   spot ? spot.name + ' · 스팟 변경' : '픽업 장소 선택'
                 }
                 className={styles.pickup}
+                data-shared={shared}
                 onClick={openSpotPicker}
               >
-                <span>
+                <span className={spot ? styles.selectedSpot : undefined}>
                   {spot?.name ?? '어디에서 받을까요?'}
                   <small>
                     {spot

@@ -1,11 +1,12 @@
 import type { RoomMenuSelection } from '@/pages/roomMenuSelection'
 import type { ReactNode } from 'react'
-import { QuantityCounter } from '@/components/quantity/QuantityCounter'
+import { MenuQuantityRow } from '@/components/quantity/MenuQuantityRow'
 import styles from './OrderCards.module.css'
 
 type SelectedMenuCardProps = {
   menus: readonly RoomMenuSelection[]
-  title?: string
+  title: string
+  showSummary: boolean
   maxQuantity?: number
   changeControl: ReactNode
   onQuantityChange: (
@@ -16,7 +17,8 @@ type SelectedMenuCardProps = {
 
 export function SelectedMenuCard({
   menus,
-  title = '선택한 메뉴',
+  title,
+  showSummary,
   maxQuantity,
   changeControl,
   onQuantityChange,
@@ -27,31 +29,38 @@ export function SelectedMenuCard({
         <h2>{title}</h2>
         {changeControl}
       </div>
-      <p className={styles.storeName}>{menus[0]?.storeName}</p>
-      {menus.map(({ name, price, quantity, menuId }) => (
-        <div key={menuId} className={styles.row}>
-          <strong className={styles.menuName}>{name}</strong>
-          <QuantityCounter
-            label={name + ' 수량'}
-            value={quantity}
-            unit="개"
-            max={maxQuantity}
-            onChange={(value) => onQuantityChange(menuId, value)}
-          />
-          <span className={styles.price}>
-            {price.toLocaleString('ko-KR')}원
-          </span>
-        </div>
+      {menus.map(({ name, price, quantity, menuId, storeName }, index) => (
+        <MenuQuantityRow
+          key={menuId}
+          name={name}
+          quantity={quantity}
+          max={maxQuantity}
+          variant="individual"
+          className={styles.row}
+          onChange={(value) => onQuantityChange(menuId, value)}
+        >
+          <div className={styles.menuInfo}>
+            {showSummary && index === 0 && (
+              <span className={styles.storeName}>{storeName}</span>
+            )}
+            <strong className={styles.menuName}>{name}</strong>
+            <span className={styles.price}>
+              {price.toLocaleString('ko-KR')}원
+            </span>
+          </div>
+        </MenuQuantityRow>
       ))}
-      <div className={styles.subtotal}>
-        <span>총 금액</span>
-        <strong>
-          {menus
-            .reduce((sum, menu) => sum + menu.price * menu.quantity, 0)
-            .toLocaleString('ko-KR')}
-          원
-        </strong>
-      </div>
+      {showSummary && (
+        <div className={styles.subtotal}>
+          <span>총 금액</span>
+          <strong>
+            {menus
+              .reduce((sum, menu) => sum + menu.price * menu.quantity, 0)
+              .toLocaleString('ko-KR')}
+            원
+          </strong>
+        </div>
+      )}
     </section>
   )
 }

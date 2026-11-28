@@ -2,7 +2,6 @@ import { BackButton } from '@/components/layout/BackButton'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { PrimaryButton } from '@/components/button/PrimaryButton'
-import { QuantityCounter } from '@/components/quantity/QuantityCounter'
 import { MenuListItem } from '@/components/search/MenuListItem'
 import clock from '@/assets/store/clock.svg'
 import cart from '@/assets/store/cart.svg'
@@ -174,36 +173,17 @@ export function StoreDetail({
                 price={menu.price}
                 description={menu.description ?? ''}
                 image={menu.imageUrl || photo(menu.photo) || store.image}
-                selected={sharedPicker ? !!quantities[menu.id] : undefined}
                 disabled={
-                  sharedPicker &&
-                  (!menu.portionable ||
-                    (selected.length > 0 && !quantities[menu.id]))
+                  sharedPicker && (!menu.portionable || !!quantities[menu.id])
                 }
                 onAdd={() =>
-                  setQuantities((current) => {
-                    if (sharedPicker)
-                      return current[menu.id] ? {} : { [menu.id]: 1 }
-                    return {
-                      ...current,
-                      [menu.id]: (current[menu.id] ?? 0) + 1,
-                    }
-                  })
+                  setQuantities((current) =>
+                    sharedPicker
+                      ? { [menu.id]: 1 }
+                      : { ...current, [menu.id]: (current[menu.id] ?? 0) + 1 },
+                  )
                 }
               />
-              {menuMode === 'individual' && !!quantities[menu.id] && (
-                <QuantityCounter
-                  label={menu.name + ' 수량'}
-                  value={quantities[menu.id] ?? 0}
-                  unit="개"
-                  onChange={(quantity) =>
-                    setQuantities((current) => ({
-                      ...current,
-                      [menu.id]: quantity,
-                    }))
-                  }
-                />
-              )}
             </li>
           ))}
         </ul>

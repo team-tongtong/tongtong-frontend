@@ -60,6 +60,7 @@
   border: 0;
   color: inherit;
   font: inherit;
+  letter-spacing: -0.025em;
   cursor: pointer;
   align-items: center;
   gap: 3px;
@@ -89,19 +90,34 @@
   display: grid;
   gap: var(--tt-space-10);
 }
-.pickupHeading {
+.pickupHeading,
+.paymentHeading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--tt-space-12);
   margin-bottom: var(--tt-space-12);
 }
-.pickupHeading h2 {
+.pickupHeading h2,
+.paymentHeading h2 {
   margin: 0;
+}
+.paymentHeading {
+  margin-bottom: var(--tt-space-10);
+}
+.paymentHeading small {
+  line-height: 14px;
+  color: var(--tt-text-secondary);
+  font-size: 10px;
+  letter-spacing: -0.025em;
+  text-align: end;
 }
 .pickupHeading button {
   min-height: 24px;
   min-width: 24px;
+}
+.pickupHeading:has(+ .spotMap) {
+  margin-bottom: var(--tt-space-10);
 }
 .pickup {
   display: flex;
@@ -125,42 +141,35 @@
   font-weight: 400;
   color: var(--tt-text-secondary);
 }
-.amounts {
-  display: grid;
-  gap: var(--tt-space-12);
-  margin: 0;
-  font-size: 14px;
-}
-.amounts div {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--tt-space-12);
-}
-.amounts dt {
-  overflow-wrap: anywhere;
-}
-.amounts dd {
-  margin: 0;
-  text-align: end;
-  flex-shrink: 0;
-}
-.total {
-  border-top: 1px solid var(--tt-border-default);
-  padding-top: var(--tt-space-12);
-  font-weight: 600;
-}
 .spotMap {
   display: block;
   width: 100%;
   aspect-ratio: 310 / 129;
   object-fit: cover;
-  margin-bottom: var(--tt-space-12);
+  margin-bottom: var(--tt-space-16);
 }
 .spotInstructions {
-  margin: 8px 0 0;
-  font-size: 12px;
-  line-height: 1.5;
+  margin: 0;
   color: var(--tt-text-secondary);
+}
+.selectedSpot {
+  line-height: 1.4;
+}
+.selectedSpot small {
+  margin-top: 5px;
+}
+.selectedSpot small,
+.spotInstructions {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.pickup[data-shared='true'] .selectedSpot small {
+  margin-top: 3px;
+}
+.selectedSpot,
+.selectedSpot small,
+.spotInstructions {
+  letter-spacing: -0.025em;
 }
 .noticeDialog {
   position: fixed;
@@ -215,6 +224,7 @@
 }
 .requirements h3 {
   font-size: 14px;
+  font-weight: 600;
   margin: 0 0 12px;
 }
 .requirements ul {

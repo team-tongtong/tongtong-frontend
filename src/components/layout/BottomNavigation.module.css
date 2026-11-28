@@ -11,6 +11,7 @@
 
 .item {
   height: 100px;
+  padding-bottom: 10px;
   display: grid;
   place-items: center;
   color: var(--tt-border-default);
@@ -27,7 +28,7 @@
   max-width: 90%;
 }
 
-.create img {
+.create > img {
   display: block;
   width: 100%;
   aspect-ratio: 1;
@@ -44,7 +45,4 @@
   height: 24px;
   border-radius: 50%;
   background: var(--tt-action-primary);
-  color: var(--tt-text-inverse);
-  font-size: 18px;
-  line-height: 1;
 }

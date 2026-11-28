@@ -12,8 +12,7 @@ import styles from './HomePage.module.css'
 const markerClasses: Partial<Record<number, string>> = {
   1: styles.dormitory,
   2: styles.studentCenter,
-  3: styles.library,
-  4: styles.mainGate,
+  3: styles.mainGate,
 }
 
 export function HomePage() {

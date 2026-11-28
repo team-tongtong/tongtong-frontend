@@ -156,8 +156,23 @@
 .shared {
   min-height: 124px;
 }
-.shared h2 {
-  margin-bottom: var(--tt-space-10);
+.shared > div {
+  display: grid;
+  gap: var(--tt-space-10);
+}
+.shared strong {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17px;
+  letter-spacing: 0;
+}
+.shared p {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 500;
+  line-height: 17px;
+  letter-spacing: -0.03em;
 }
 .shared img {
   width: 84px;
@@ -171,18 +186,30 @@
 }
 .shared small {
   font-size: 10px;
+  line-height: 12px;
+  letter-spacing: -0.03em;
+}
+.menu.paymentSummary {
+  gap: var(--tt-space-10);
+  letter-spacing: -0.025em;
+}
+.paymentSummary h2 {
+  letter-spacing: -0.025em;
 }
 .menu {
   display: grid;
   gap: var(--tt-space-12);
 }
-.menu[data-individual='true'] {
+.menu[data-filled='true'] {
   gap: var(--tt-space-10);
 }
-.menu[data-individual='true'] .menuButton {
+.changeMenu {
+  border: 0;
+  color: var(--tt-text-secondary);
   padding: 0;
   min-height: 24px;
   font: 500 12px/1.4 var(--tt-font-family);
+  letter-spacing: -0.025em;
   background: transparent;
 }
 .menuInfo {
@@ -194,10 +221,17 @@
   font-size: 16px;
   font-weight: 600;
 }
-.menuInfo span {
+.storeName {
+  color: var(--tt-text-secondary);
+  font: 500 12px/1.4 var(--tt-font-family);
+  letter-spacing: -0.025em;
+}
+.menuInfo span,
+.deliveryFee span {
   color: var(--tt-text-secondary);
   font-size: 13px;
   line-height: 20px;
+  letter-spacing: 0;
 }
 .emptyMenu {
   min-height: 115px;
@@ -205,19 +239,14 @@
   align-content: center;
   justify-items: center;
   gap: 9px;
+  letter-spacing: -0.025em;
 }
 .deliveryFee {
   display: grid;
   font-size: 16px;
 }
-.deliveryFee span {
-  color: var(--tt-text-secondary);
-  font-size: 14px;
-}
-.portionNote {
-  color: var(--tt-text-secondary);
-  font-size: 12px;
-  letter-spacing: -0.3px;
+.deliveryFee strong {
+  font-weight: 600;
 }
 .total {
   display: flex;
@@ -240,6 +269,7 @@
   background: var(--tt-background-canvas);
   border-radius: var(--tt-radius-20);
   padding: 8px 12px;
+  letter-spacing: -0.025em;
 }
 .menuButton span {
   font-size: 18px;
