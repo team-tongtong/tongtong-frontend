@@ -60,6 +60,7 @@
   border: 0;
   color: inherit;
   font: inherit;
+  letter-spacing: -0.025em;
   cursor: pointer;
   align-items: center;
   gap: 3px;
@@ -89,15 +90,27 @@
   display: grid;
   gap: var(--tt-space-10);
 }
-.pickupHeading {
+.pickupHeading,
+.paymentHeading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--tt-space-12);
   margin-bottom: var(--tt-space-12);
 }
-.pickupHeading h2 {
+.pickupHeading h2,
+.paymentHeading h2 {
   margin: 0;
+}
+.paymentHeading {
+  margin-bottom: var(--tt-space-10);
+}
+.paymentHeading small {
+  line-height: 14px;
+  color: var(--tt-text-secondary);
+  font-size: 10px;
+  letter-spacing: -0.025em;
+  text-align: end;
 }
 .pickupHeading button {
   min-height: 24px;
@@ -125,37 +138,6 @@
   font-weight: 400;
   color: var(--tt-text-secondary);
 }
-.amounts {
-  display: grid;
-  gap: var(--tt-space-12);
-  margin: 0;
-  font-size: 14px;
-}
-.amounts div {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--tt-space-12);
-}
-.amounts dt {
-  overflow-wrap: anywhere;
-}
-.menuAmountRow {
-  font-weight: 500;
-  letter-spacing: -0.025em;
-}
-.amounts dd {
-  margin: 0;
-  text-align: end;
-  flex-shrink: 0;
-}
-.total {
-  border-top: 1px solid var(--tt-border-default);
-  padding-top: var(--tt-space-12);
-  font-weight: 600;
-}
-.total dd {
-  letter-spacing: -0.4px;
-}
 .spotMap {
   display: block;
   width: 100%;
@@ -172,7 +154,6 @@
 .spotInstructions {
   font-size: 14px;
 }
-.pickupHeading button,
 .selectedSpot,
 .selectedSpot small,
 .spotInstructions {

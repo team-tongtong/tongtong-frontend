@@ -44,9 +44,10 @@
 }
 
 .counter[data-variant='individual'] {
-  min-width: 116px;
-  gap: 10px;
+  min-width: 100px;
+  gap: 2px;
   font: 600 12px/1.5 var(--tt-font-family);
+  letter-spacing: -0.025em;
 }
 .counter[data-variant='individual'] span {
   min-width: 40px;

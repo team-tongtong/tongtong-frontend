@@ -189,8 +189,11 @@
   line-height: 12px;
   letter-spacing: -0.03em;
 }
-.menuAmountRow {
-  font-weight: 500;
+.menu.paymentSummary {
+  gap: var(--tt-space-10);
+  letter-spacing: -0.025em;
+}
+.paymentSummary h2 {
   letter-spacing: -0.025em;
 }
 .menu {
@@ -206,6 +209,7 @@
   padding: 0;
   min-height: 24px;
   font: 500 12px/1.4 var(--tt-font-family);
+  letter-spacing: -0.025em;
   background: transparent;
 }
 .menuInfo {
@@ -220,6 +224,7 @@
 .storeName {
   color: var(--tt-text-secondary);
   font: 500 12px/1.4 var(--tt-font-family);
+  letter-spacing: -0.025em;
 }
 .menuInfo span,
 .deliveryFee span {
@@ -234,6 +239,7 @@
   align-content: center;
   justify-items: center;
   gap: 9px;
+  letter-spacing: -0.025em;
 }
 .deliveryFee {
   display: grid;
@@ -241,11 +247,6 @@
 }
 .deliveryFee strong {
   font-weight: 600;
-}
-.portionNote {
-  color: var(--tt-text-secondary);
-  font-size: 12px;
-  letter-spacing: -0.3px;
 }
 .total {
   display: flex;
@@ -261,9 +262,6 @@
   font-size: 18px;
   line-height: 27px;
 }
-.paymentTotal {
-  letter-spacing: -0.4px;
-}
 .menuButton {
   justify-self: center;
   border: none;
@@ -271,6 +269,7 @@
   background: var(--tt-background-canvas);
   border-radius: var(--tt-radius-20);
   padding: 8px 12px;
+  letter-spacing: -0.025em;
 }
 .menuButton span {
   font-size: 18px;
