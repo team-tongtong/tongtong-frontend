@@ -7,7 +7,6 @@ type Props = {
   sharedMenu?: { name: string; amount: string }
   deliveryLabel: string
   deliveryAmount: string
-  remainder?: string
   portionFee?: string | null
   totalLabel: string
   totalAmount: string
@@ -18,7 +17,6 @@ export function PaymentBreakdown({
   sharedMenu,
   deliveryLabel,
   deliveryAmount,
-  remainder,
   portionFee,
   totalLabel,
   totalAmount,
@@ -54,12 +52,6 @@ export function PaymentBreakdown({
           <dt>{deliveryLabel}</dt>
           <dd>{deliveryAmount}</dd>
         </div>
-        {remainder && (
-          <div>
-            <dt>통통이 부담하는 잔액 (방 전체)</dt>
-            <dd>{remainder}</dd>
-          </div>
-        )}
         {portionFee !== undefined && (
           <div>
             <dt>소분 수수료</dt>
