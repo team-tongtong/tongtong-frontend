@@ -42,6 +42,9 @@
 }
 .name {
   font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .spot {
   font-size: 12px;
