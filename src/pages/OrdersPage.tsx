@@ -98,6 +98,7 @@ export function OrdersPage() {
             <li key={order.orderId}>
               <OrderHistoryCard
                 order={order}
+                showEstimatedArrival={status === '모집 완료'}
                 onEnterCode={() => {
                   setPickupOrderId(order.orderId)
                   pickup.reset()

@@ -24,6 +24,7 @@ interface Order {
   status: RoomDetail['status']
   orderStatus: 'JOINED' | 'PICKED_UP' | 'CANCELED'
   recruitDeadline: string
+  estimatedArrivalAt: string | null
 }
 
 export interface OrderSummary extends Order {

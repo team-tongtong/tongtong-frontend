@@ -4,12 +4,15 @@ import styles from './OrderHistoryCard.module.css'
 
 export function OrderHistoryCard({
   order,
+  showEstimatedArrival,
   onEnterCode,
 }: {
   order: OrderSummary
+  showEstimatedArrival: boolean
   onEnterCode: () => void
 }) {
   const status = displayStatus(order)
+  const arrivalAt = showEstimatedArrival ? order.estimatedArrivalAt : null
   const pickupEnabled = status === '배달 완료' && order.orderStatus === 'JOINED'
   return (
     <article className={styles.card}>
@@ -19,8 +22,13 @@ export function OrderHistoryCard({
         )}
         <div className={styles.info}>
           <div className={styles.meta}>
-            <time className={styles.time} dateTime={order.orderedAt}>
-              {order.orderedAt.slice(0, 10).replaceAll('-', '.')} 주문
+            <time
+              className={styles.time}
+              dateTime={arrivalAt ?? order.orderedAt}
+            >
+              {arrivalAt
+                ? `${arrivalAt.slice(11, 16)} 도착 예정`
+                : `${order.orderedAt.slice(0, 10).replaceAll('-', '.')} 주문`}
             </time>
             <span>{status}</span>
           </div>
