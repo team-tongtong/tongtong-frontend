@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { RecruitDeadline } from '@/components/group-order/RecruitDeadline'
 import { displayStatus, type OrderSummary } from '@/features/orders/api'
 import styles from './OrderHistoryCard.module.css'
 
@@ -22,14 +23,21 @@ export function OrderHistoryCard({
         )}
         <div className={styles.info}>
           <div className={styles.meta}>
-            <time
-              className={styles.time}
-              dateTime={arrivalAt ?? order.orderedAt}
-            >
-              {arrivalAt
-                ? `${arrivalAt.slice(11, 16)} 도착 예정`
-                : order.orderedAt.slice(0, 10).replaceAll('-', '.')}
-            </time>
+            {status === '모집중' ? (
+              <RecruitDeadline
+                className={styles.time}
+                value={order.recruitDeadline}
+              />
+            ) : (
+              <time
+                className={styles.time}
+                dateTime={arrivalAt ?? order.orderedAt}
+              >
+                {arrivalAt
+                  ? `${arrivalAt.slice(11, 16)} 도착 예정`
+                  : order.orderedAt.slice(0, 10).replaceAll('-', '.')}
+              </time>
+            )}
             <span>{status}</span>
           </div>
           <h2 title={order.storeName}>{order.storeName}</h2>
