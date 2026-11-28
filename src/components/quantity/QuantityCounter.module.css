@@ -48,6 +48,6 @@
   text-align: center;
 }
 
-.counter button:disabled img {
+.counter button:disabled:not([data-single-menu]) img {
   opacity: 0.45;
 }

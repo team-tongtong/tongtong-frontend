@@ -45,6 +45,7 @@ export function QuantityCounter({
       <button
         type="button"
         aria-label={`${label} 늘리기`}
+        data-single-menu={(variant === 'individual' && max === 1) || undefined}
         disabled={max !== undefined && value >= max}
         onClick={() => onChange(Math.min(max ?? Infinity, value + step))}
       >
