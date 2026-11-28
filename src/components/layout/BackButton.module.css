@@ -1,8 +1,10 @@
 .button {
   position: absolute;
-  /* Center the 44px touch target on the 42px search row. */
-  top: calc(env(safe-area-inset-top) + var(--tt-space-20) - 1px);
-  inset-inline-start: calc(var(--tt-page-gutter) - 8px);
+  top: calc(env(safe-area-inset-top) + var(--back-button-top, 6px));
+  inset-inline-start: var(
+    --back-button-left,
+    calc(var(--tt-page-gutter) - 8px)
+  );
   z-index: 1;
   display: grid;
   place-items: center;

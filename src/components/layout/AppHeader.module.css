@@ -21,9 +21,5 @@
   font-weight: 600;
 }
 .header[data-has-back='true'] {
-  height: auto;
-  padding-top: calc(env(safe-area-inset-top) + var(--tt-space-20));
-}
-.header[data-has-back='true'] h1 {
-  line-height: 42px;
+  grid-template-rows: 56px;
 }

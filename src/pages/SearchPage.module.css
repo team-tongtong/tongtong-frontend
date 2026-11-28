@@ -1,9 +1,17 @@
 .page {
+  --search-top: var(--tt-space-20);
+  --back-button-top: calc(var(--search-top) - 1px);
   position: relative;
   flex: 1;
-  padding: calc(var(--tt-space-20) + env(safe-area-inset-top))
+  padding: calc(var(--search-top) + env(safe-area-inset-top))
     var(--tt-page-gutter) var(--tt-space-24);
   background: var(--tt-surface-default);
+}
+.page[data-compact-results='true'] {
+  --search-top: var(--tt-space-10);
+}
+.storeLoading {
+  --back-button-top: 1px;
 }
 .page section {
   margin-top: var(--tt-space-40);

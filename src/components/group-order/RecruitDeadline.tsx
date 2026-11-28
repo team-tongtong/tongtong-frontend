@@ -1,17 +1,18 @@
 export function RecruitDeadline({
   value,
-  timeOnly = false,
+  className,
 }: {
   value: string
-  timeOnly?: boolean
+  className?: string
 }) {
   const time = value.slice(11, 16)
   return (
     <time
+      className={className}
       dateTime={value}
-      aria-label={timeOnly ? `모집 마감 ${time}` : undefined}
+      aria-label={`모집 마감 ${time} 예정`}
     >
-      {timeOnly ? time : `모집 마감 ${time}`}
+      {time} 예정
     </time>
   )
 }
