@@ -35,6 +35,7 @@ export interface OrderSummary extends Order {
 }
 
 export interface OrderDetail extends Order {
+  orderedAt?: string
   currentParticipants: number
   maxParticipants: number
   items: { name: string; quantity: number; shared: boolean }[]
