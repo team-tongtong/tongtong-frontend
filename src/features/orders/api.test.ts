@@ -61,6 +61,7 @@ describe('픽업 코드 입력', () => {
       orderStatus: 'JOINED',
       orderedAt: '2026-11-27T12:00:00',
       recruitDeadline: '2026-11-27T12:30:00',
+      estimatedArrivalAt: '2026-11-27T13:00:00',
     }
     const other = { ...order, orderId: 32 }
     const detail: OrderDetail = {
@@ -101,6 +102,7 @@ describe('주문 내역 상태 필터', () => {
     orderStatus: 'CANCELED',
     orderedAt: '2026-11-27T12:00:00',
     recruitDeadline: '2026-11-27T12:30:00',
+    estimatedArrivalAt: null,
   }
 
   it('방이 모집 중이어도 내가 취소한 주문은 전체와 취소 탭에만 표시한다', () => {

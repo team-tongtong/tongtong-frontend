@@ -137,6 +137,9 @@
   gap: 5px;
   padding: 10px var(--tt-page-gutter) 3px;
 }
+.filters > button {
+  font-weight: 600;
+}
 .scrollArea {
   flex: 1;
   min-height: 0;

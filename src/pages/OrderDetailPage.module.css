@@ -3,7 +3,7 @@
   background: var(--tt-accent-blue-soft)
     url('../assets/order/order-landscape.svg') no-repeat center bottom / 100%
     auto;
-  padding-bottom: max(35%, 135px);
+  padding-bottom: var(--tt-space-20);
 }
 .header {
   position: relative;
@@ -94,10 +94,12 @@
   pointer-events: none;
 }
 .card {
+  min-height: 336px;
   background: white;
   border-radius: 16px;
   padding: 22px 20px 20px;
   display: grid;
+  align-content: start;
   gap: 10px;
   color: var(--tt-text-secondary);
   font: 500 14px/20px var(--tt-font-family);
@@ -105,6 +107,7 @@
 }
 .card h2 {
   font-size: 16px;
+  letter-spacing: -0.025em;
   line-height: 22px;
   margin: 0;
   color: var(--tt-text-primary);
@@ -139,4 +142,71 @@
 }
 .cancel:disabled {
   background: var(--tt-action-disabled);
+}
+
+.cancelDialog {
+  width: min(var(--tt-content-width), calc(100% - 2 * var(--tt-page-gutter)));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 35px 20px 30px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--tt-surface-default);
+  color: var(--tt-text-title);
+  text-align: center;
+}
+.cancelDialog::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+.cancelDialog > img {
+  display: block;
+  margin-inline: auto;
+}
+.cancelDialog h2 {
+  margin: 4px 0 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 26px;
+}
+.cancelDialog p {
+  margin: 9px 0 20px;
+  color: var(--tt-text-secondary);
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: -0.04em;
+}
+.closeDialog {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f5f5f5;
+  cursor: pointer;
+}
+.dialogActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-left: 1px;
+}
+.dialogActions button {
+  font: 500 15px/18px var(--tt-font-family);
+  letter-spacing: -0.02em;
+}
+.dialogActions button:first-child {
+  border: 0;
+  border-radius: var(--tt-radius-pill);
+  background: var(--tt-background-canvas);
+  color: var(--tt-text-title);
+  cursor: pointer;
+}
+.cancelDialog button:focus-visible {
+  outline: 2px solid var(--tt-text-title);
+  outline-offset: 2px;
 }

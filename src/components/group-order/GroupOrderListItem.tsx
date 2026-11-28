@@ -21,7 +21,7 @@ export function GroupOrderListItem({ room }: { room: RoomSummary }) {
       <span className={styles.info}>
         <span className={styles.tags}>
           <span>{trackLabels[room.track]}</span>
-          <RecruitDeadline value={room.recruitDeadline} />
+          <RecruitDeadline value={room.recruitDeadline} timeOnly />
         </span>
         <strong className={styles.name}>{room.storeName}</strong>
         <span className={styles.spot}>{room.spotName}</span>

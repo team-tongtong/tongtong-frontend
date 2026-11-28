@@ -15,11 +15,18 @@
 .heading {
   margin-bottom: var(--tt-space-10);
 }
+.heading:has(+ .row) {
+  min-height: 24px;
+}
 .row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   column-gap: var(--tt-space-8);
+}
+.menuInfo {
+  min-width: 0;
+  display: grid;
 }
 .row + .row {
   margin-block-start: var(--tt-space-12);
@@ -42,22 +49,25 @@
   letter-spacing: -0.025em;
 }
 .storeName {
-  margin: 0;
+  color: var(--tt-text-secondary);
+  font: 500 12px/1.4 var(--tt-font-family);
+  letter-spacing: -0.025em;
 }
-.price,
-.storeName {
+.price {
   color: var(--tt-text-secondary);
   font-size: 13px;
   line-height: 20px;
 }
 .subtotal {
-  margin-top: var(--tt-space-16);
-  padding-top: var(--tt-space-12);
+  margin-top: 15px;
+  padding-top: 11px;
   border-top: 1px solid var(--tt-border-default);
   font-size: 13px;
+  line-height: 20px;
 }
 .subtotal strong {
   font-size: 18px;
+  line-height: 27px;
 }
 .conditions {
   display: grid;

@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { BackButton } from '@/components/layout/BackButton'
 import { useLocation, useNavigate, useParams } from 'react-router'
 import { AppHeader } from '@/components/layout/AppHeader'
@@ -15,10 +16,14 @@ import { RecruitDeadline } from '@/components/group-order/RecruitDeadline'
 import { trackLabels } from '@/components/group-order/orderMethod'
 import { paymentMethodLabels } from '@/components/order/paymentMethods'
 import cat from '@/assets/order/recruitment-cat.png'
+import cancelCat from '@/assets/order/cancel-cat.png'
+import closeIcon from '@/assets/order/close.svg'
+import { PrimaryButton } from '@/components/button/PrimaryButton'
 import styles from './OrderDetailPage.module.css'
 
 export function OrderDetailPage() {
   const { orderId } = useParams()
+  const cancelDialog = useRef<HTMLDialogElement>(null)
   const { state } = useLocation()
   const navigate = useNavigate()
   const client = useQueryClient()
@@ -84,7 +89,7 @@ export function OrderDetailPage() {
         <BackButton label={backLabel} onClick={back} />
         {!isCanceled && (
           <span className={styles.time}>
-            <RecruitDeadline value={order.recruitDeadline} />
+            <RecruitDeadline value={order.recruitDeadline} timeOnly />
           </span>
         )}
         <h1>{order.storeName}</h1>
@@ -142,10 +147,8 @@ export function OrderDetailPage() {
             <ul>
               {order.items.map((item, index) => (
                 <li key={index}>
-                  {item.name} ·{' '}
-                  {item.shared && order.maxParticipants > 0
-                    ? `1/${order.maxParticipants} 나눔`
-                    : `${item.quantity}개`}
+                  {item.name}
+                  {!item.shared && ` · ${item.quantity}개`}
                 </li>
               ))}
             </ul>
@@ -164,10 +167,8 @@ export function OrderDetailPage() {
               type="button"
               className={styles.cancel}
               disabled={isCanceled || cancellation.isPending}
-              onClick={() => {
-                if (client.isMutating({ mutationKey: cancelKey })) return
-                cancellation.mutate(order.orderId)
-              }}
+              aria-haspopup="dialog"
+              onClick={() => cancelDialog.current?.showModal()}
             >
               {isCanceled
                 ? '취소된 주문'
@@ -178,6 +179,47 @@ export function OrderDetailPage() {
           )}
         </section>
       </div>
+      {!isCanceled && order.cancelable && (
+        <dialog
+          key={order.orderId}
+          ref={cancelDialog}
+          className={styles.cancelDialog}
+          aria-labelledby="cancel-order-title"
+          aria-describedby="cancel-order-description"
+        >
+          <button
+            type="button"
+            className={styles.closeDialog}
+            aria-label="닫기"
+            onClick={() => cancelDialog.current?.close()}
+          >
+            <img src={closeIcon} width="24" height="24" alt="" />
+          </button>
+          <img src={cancelCat} width="103" height="103" alt="" />
+          <h2 id="cancel-order-title">정말 취소하시겠어요?</h2>
+          <p id="cancel-order-description">
+            취소 후에는 모집방의 남은 자리에 따라
+            <br />
+            다시 참여하기 어려울 수 있어요.
+          </p>
+          <div className={styles.dialogActions}>
+            <button type="button" onClick={() => cancelDialog.current?.close()}>
+              주문 유지하기
+            </button>
+            <PrimaryButton
+              disabled={cancellation.isPending}
+              onClick={() => {
+                cancelDialog.current?.close()
+                if (!client.isMutating({ mutationKey: cancelKey })) {
+                  cancellation.mutate(order.orderId)
+                }
+              }}
+            >
+              주문 취소하기
+            </PrimaryButton>
+          </div>
+        </dialog>
+      )}
     </main>
   )
 }

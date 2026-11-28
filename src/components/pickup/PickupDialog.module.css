@@ -14,8 +14,6 @@
   background: rgb(0 0 0 / 48%);
 }
 .dialog:has(.form) {
-  /* Inset the code panel one more page gutter from each order card edge. */
-  width: calc(min(100%, var(--tt-mobile-width)) - 4 * var(--tt-page-gutter));
   container-type: inline-size;
 }
 .panel {
@@ -41,8 +39,6 @@
 .panel:has(.form) {
   /* One pixel in the 350px-wide Figma frame, scaled to the dialog width. */
   --design-px: calc(100cqi / 350);
-  aspect-ratio: 350 / 457;
-  min-height: 0;
   padding: calc(54 * var(--design-px)) calc(20 * var(--design-px))
     calc(39 * var(--design-px));
 }

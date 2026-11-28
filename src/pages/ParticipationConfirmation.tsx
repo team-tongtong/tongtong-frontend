@@ -1,3 +1,4 @@
+import { PaymentBreakdown } from '@/components/order/PaymentBreakdown'
 import { useState } from 'react'
 import { PrimaryButton } from '@/components/button/PrimaryButton'
 import { PaymentMethodsCard } from '@/components/order/PaymentMethodsCard'
@@ -74,58 +75,43 @@ export function ParticipationConfirmation({
           </time>
         </div>
       </section>
-      <section className={styles.menu} aria-label="주문 내역">
+      <section
+        className={`${styles.menu} ${styles.paymentSummary}`}
+        aria-label="주문 내역"
+      >
         <h2>주문 내역</h2>
-        {shared && selected.length > 0 && <strong>개별 주문 메뉴</strong>}
-        {selected.map((menu) => (
-          <div className={styles.row} key={menu.id}>
-            <span>{menu.name}</span>
-            <span>{amount(menu.price * menu.quantity)}</span>
-          </div>
-        ))}
-        {shared && (
-          <>
-            <strong>함께 나눌 메뉴</strong>
-            <div className={styles.row}>
-              <span>
-                {room.sharedMenu?.name} · 1/{room.maxParticipants} 나눔
-              </span>
-              <span>{amount(sharedPrice)}</span>
-            </div>
-          </>
-        )}
-        <div className={styles.row}>
-          <span>
-            {deliveryFeeTotal == null
+        <PaymentBreakdown
+          personal={selected.map((item) => ({
+            id: item.id,
+            name: item.name,
+            amount: amount(item.price * item.quantity),
+          }))}
+          sharedMenu={
+            shared
+              ? {
+                  name: room.sharedMenu?.name ?? '공유 메뉴',
+                  amount: amount(sharedPrice),
+                }
+              : undefined
+          }
+          deliveryLabel={
+            deliveryFeeTotal == null
               ? '배달비'
-              : `배달비 (${deliveryFeeTotal}원 / ${room.maxParticipants}명)`}
-          </span>
-          <span>{amount(delivery)}</span>
-        </div>
-        {shared && (
-          <>
-            <div className={styles.row}>
-              <span>소분 수수료</span>
-              <span>{amount(portion)}</span>
-            </div>
-            {portion != null && (
-              <p className={styles.portionNote}>
-                *수수료 {amount(portion)}은 개별 용기 제공 및 소분 작업
-                비용입니다.
-              </p>
-            )}
-          </>
-        )}
-        <div className={styles.total}>
-          <span>내 결제 금액</span>
-          <strong>
-            {total != null
+              : `배달비 (${deliveryFeeTotal}원 / ${room.maxParticipants}명)`
+          }
+          deliveryAmount={amount(delivery)}
+          portionFee={
+            shared ? (portion == null ? null : amount(portion)) : undefined
+          }
+          totalLabel="내 결제 금액"
+          totalAmount={
+            total != null
               ? amount(total)
               : delivery == null
                 ? '배달비 확인 후 안내'
-                : '부담 금액 확인 후 안내'}
-          </strong>
-        </div>
+                : '부담 금액 확인 후 안내'
+          }
+        />
       </section>
       <PaymentMethodsCard
         disabled={submitting}
