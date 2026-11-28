@@ -203,6 +203,9 @@
 .menu[data-filled='true'] {
   gap: var(--tt-space-10);
 }
+.orderInfo > .row {
+  font-weight: 500;
+}
 .changeMenu {
   border: 0;
   color: var(--tt-text-secondary);
