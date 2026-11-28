@@ -194,7 +194,7 @@ export function HomePage() {
               selected={spot?.spotId === point.spotId}
               onClick={() => selectSpot(point.spotId)}
             >
-              {point.name}
+              {point.shortName ?? point.name}
             </FilterChip>
           ))}
         </div>

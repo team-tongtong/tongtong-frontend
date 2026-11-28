@@ -19,6 +19,7 @@ interface Order {
   orderId: number
   roomId: number
   storeName: string
+  storeBrandName?: string | null
   spotName: string
   track: RoomDetail['track']
   status: RoomDetail['status']
@@ -28,6 +29,7 @@ interface Order {
 }
 
 export interface OrderSummary extends Order {
+  representativeMenuName: string | null
   storeImageUrl: string | null
   orderedAt: string
 }

@@ -2,7 +2,7 @@ import type { RoomSummary } from '@/features/rooms/api'
 import { RecruitDeadline } from './RecruitDeadline'
 import rabbit from '@/assets/character-rabbit-face.png'
 import paw from '@/assets/character-paw.png'
-import { trackLabels } from '@/components/group-order/orderMethod'
+import { formatGroupOrderTitle, trackLabels } from './orderMethod'
 import { Link } from 'react-router'
 import styles from './GroupOrderListItem.module.css'
 
@@ -23,7 +23,9 @@ export function GroupOrderListItem({ room }: { room: RoomSummary }) {
           <span>{trackLabels[room.track]}</span>
           <RecruitDeadline value={room.recruitDeadline} />
         </span>
-        <strong className={styles.name}>{room.storeName}</strong>
+        <strong className={styles.name}>
+          {formatGroupOrderTitle(room, room.representativeMenuName)}
+        </strong>
         <span className={styles.spot}>{room.spotName}</span>
       </span>
       <span className={styles.members}>
