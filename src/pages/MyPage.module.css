@@ -41,6 +41,11 @@
 .row + .row {
   border-top: 1px solid var(--tt-border-default);
 }
+.feedback {
+  padding: var(--tt-space-20);
+  text-align: center;
+  color: var(--tt-text-secondary);
+}
 .row strong {
   font-weight: 600;
 }
